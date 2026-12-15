@@ -5,6 +5,7 @@ A curated list of daily papers related to Information Retrieval.
 ## 2026
 
 ### December
+- [2026-12-14](./reports/2026-12/2026-12-14.md)
 - [2026-12-13](./reports/2026-12/2026-12-13.md)
 - [2026-12-10](./reports/2026-12/2026-12-10.md)
 - [2026-12-09](./reports/2026-12/2026-12-09.md)

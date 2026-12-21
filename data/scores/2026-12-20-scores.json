@@ -1,0 +1,1238 @@
+[
+    {
+        "title": "What Survives the Proof? How Lean Proof Packaging Changes Premise Retrieval Scores",
+        "abstract": "When a Lean proof uses one direction of an equivalence, a dependency extractor may credit the equivalence itself, both directions, or the lemmas behind the chosen direction. How much does that choice matter to a retrieval score? We replace projections with their original component proofs and submit each rewrite to Lean's kernel. In a fixed sample of 1,834 mathlib modules, 2,090 of 2,573 rewritten consumers gain direct theorem references, while 927 lose transitive theorem references beyond the disappearing bundles. Holding rankings fixed, mean Recall@5 falls from 22.64% to 15.06% for a statement-based BM25 retriever on 2,093 paired queries. A frozen ReProver reranker on a smaller sample scores 21.56% and 12.04% on the same two label conventions. Much of the asymmetry is visible before reranking. We then vary the argument and the final reduction in two separate developments. In a logged proof of Ramanujan's series, six of 25 stage labels change while all other reachable declarations remain fixed. These results motivate reporting sensitivity to accepted proofs alongside retrieval scores and recording search decisions at the time they occur.",
+        "url": "http://arxiv.org/abs/2612.30549v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30549v1",
+        "arxiv_id": "2612.30549v1",
+        "authors": [
+            "Zehao Lin"
+        ],
+        "submitted": "2026-12-18 11:37:36",
+        "source": "arxiv",
+        "comment": "14 pages, 2 numbered figures. Includes appendices and references",
+        "score": 16,
+        "keyword_reasons": [
+            "Found 'retriever' (score: +3)",
+            "Found 'queries' (score: +3)",
+            "Found 'ranking' (score: +3)",
+            "Found 'rerank' (score: +3)",
+            "Found 'retrieval' (score: +2)",
+            "Found 'rank' (score: +1)",
+            "Found 'search' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "IMPRINT: Rethinking Retrieval for Long-Term Conversational Agent Memory",
+        "abstract": "Long-term memory systems for conversational agents differ in how they organize memory but share one retrieval primitive: dense embeddings ranked by cosine similarity. We argue that this primitive, not the memory structure, is the bottleneck, because personal recall hinges on rare user-specific identifiers whose exact identity mean pooling averages away. We reframe recall as imprint-following, where each rare token is a trace pointing back to its source session, and instantiate it in IMPRINT, whose single Token Profile Table serves as an IDF-weighted inverted index and drives an online consolidation pool, with no retrieval training, no LLM calls at indexing, and no GPU at query time. We prove that rarity-weighted exact matching keeps a separation margin independent of the retrieval-unit length, whereas the dense margin decays as $L^{-1/2}$; the same result explains why session-level sparse retrieval was dismissed by prior work. On LoCoMo (27 sessions) and LongMemEval (500 sessions), IMPRINT beats the strongest prior memory system by up to +15.8 Recall@3 and +3.9 QA-F1, outperforms dense retrieval under an identical pipeline, and produces the best answers on LoCoMo.",
+        "url": "http://arxiv.org/abs/2612.30095v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30095v1",
+        "arxiv_id": "2612.30095v1",
+        "authors": [
+            "Yilin Zhang",
+            "Chunyu Wei",
+            "Yueguo Chen"
+        ],
+        "submitted": "2026-12-18 05:49:39",
+        "source": "arxiv",
+        "comment": null,
+        "score": 14,
+        "keyword_reasons": [
+            "Found 'sparse retrieval' (score: +3)",
+            "Found 'dense retrieval' (score: +3)",
+            "Found 'query' (score: +3)",
+            "Found 'rag' (score: +2)",
+            "Found 'retrieval' (score: +2)",
+            "Found 'rank' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "When Does Reranking Resolve Conflicts in Conversational Memory?",
+        "abstract": "Conversational memory systems frequently retrieve conflicting reports of past states, yet standard benchmark replays conflate delivering relevant evidence with selecting the report that matches a question's temporal direction. On LongMemEval-S (470 questions), MemReranker-4B raises accepted answers from 287 to 323 over hybrid fusion under a fixed reader and token budget; on 180 native MemConflict questions over full observed histories, it raises blind acceptance from 51 to 72. To isolate direction-sensitive selection, we construct four-way date-swap tests that exchange report dates while holding candidate pools, wording, and questions fixed across earlier/later directions. All nine page scorers pass 0/32 LongMemEval-S report-order histories, and even an oracle constant-offset correction recovers at most 2/32 for Qwen3-8B. On 100 MemConflict report pairs queried the next day, MemReranker-4B and BGE-Reranker-v2-M3 pass 0/100, unconditionally favoring the later report on 90 and 70 pairs; shifting the query 91 days later drops MemReranker's always-later count to 25 while passes stay at 0/100, and Qwen3-8B passes drop from 1-30 to 0-4 across equivalent wordings. Conversely, delivering both reports resolves many ranker errors: unlabeled lexical pairing lifts 14B four-way passes on LongMemEval-S from 2/32 to 10-11/32, and supplying the correct report label lifts Gemma 3 12B eight-way naming on MemConflict from 43/100 to 99/100. Evaluating conversational memory thus requires separating evidence delivery, direction-sensitive selection, and answer generation. (The first author of this paper is a student.)",
+        "url": "http://arxiv.org/abs/2612.30091v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30091v1",
+        "arxiv_id": "2612.30091v1",
+        "authors": [
+            "Jinhu Qi",
+            "Wentao Zhang",
+            "Bingguang Hao",
+            "Irwin King"
+        ],
+        "submitted": "2026-12-18 05:44:37",
+        "source": "arxiv",
+        "comment": "2 figures",
+        "score": 12,
+        "keyword_reasons": [
+            "Found 'query' (score: +3)",
+            "Found 'ranking' (score: +3)",
+            "Found 'rerank' (score: +3)",
+            "Found 'rank' (score: +1)",
+            "Found 'acl' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "TRIM: Training-Free Retrieval from Intermediate Model States",
+        "abstract": "Intermediate layers of large language models (LLMs) often perform poorly in dense retrieval when read out as a single vector. It remains unclear whether these layers lack retrieval-relevant information or the native readout fails to capture it. We introduce training-free retrieval from intermediate model states (TRIM), a framework combining theoretical analysis and retrieval interventions to investigate this question without training or modifying the underlying model. We bypass single-vector pooling and perform token-level matching on shallow states. Even very shallow layers recover substantial retrieval performance despite near-zero performance with the native readout, indicating that retrieval-relevant evidence is already present but remains distributed across tokens. Re-aggregating token states using the model's own attention substantially improves single-vector retrieval at middle depths, suggesting that incomplete aggregation limits the native readout. The geometry of the resulting embedding space largely explains the remaining gap. Training-free geometric calibration recovers more retrieval quality at deeper layers. These results reveal a depth-dependent transition from distributed retrieval evidence to incomplete aggregation to geometric mismatch. We combine attention-based readout with geometric calibration in a training-free early-exit retrieval pipeline. Without updating the backbone or using relevance labels, the pipeline retains 91.6% of full-depth nDCG@10 across seven datasets. It reduces query encoding time by 26.8-30.5% in our timed setting.",
+        "url": "http://arxiv.org/abs/2612.29933v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.29933v1",
+        "arxiv_id": "2612.29933v1",
+        "authors": [
+            "Runpu Wang",
+            "Zongxi Li",
+            "Haoran Xie"
+        ],
+        "submitted": "2026-12-18 02:57:42",
+        "source": "arxiv",
+        "comment": "43 pages, 5 figures",
+        "score": 11,
+        "keyword_reasons": [
+            "Found 'dense retrieval' (score: +3)",
+            "Found 'query' (score: +3)",
+            "Found 'relevance' (score: +3)",
+            "Found 'retrieval' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "GReCF: Generative Recommendation via Continuous-Space Collaborative Filtering",
+        "abstract": "Generative recommendation aims to create and recommend novel items beyond fixed catalogs, addressing users' evolving or unrepresented preferences that existing catalogs cannot adequately capture. It is important to generate content aligned with users' historical preferences while reliably extrapolating beyond observed history. We formulate this task as collaborative preference-field completion in continuous item space, with user-based and item-based collaborative filtering providing two completion mechanisms. We instantiate this formulation in GReCF, our proposed reference-free generative recommender in the image modality. GReCF represents users with adaptive multi-interest themes, anchors each generation to one theme, and injects user and theme conditions into a pretrained diffusion model through residual preference attention. Shared training transfers evidence across users, while masked-interest training learns relations among co-occurring themes to support extrapolation beyond observed history. To support generative recommendation research, we construct CIGR, a synthetic dataset with one million positive interactions. We also introduce an extrapolation-focused evaluation protocol specifically for the generative recommendation task. Across three datasets, GReCF achieves competitive ranking, strong personalization, favorable image quality, high coverage, and reliable CF extrapolation with few unsupported generations. We further investigate the cold-start generation capability of GReCF and show that it preserves initial interests while enabling CF extrapolation.",
+        "url": "http://arxiv.org/abs/2612.30575v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30575v1",
+        "arxiv_id": "2612.30575v1",
+        "authors": [
+            "Zhongzheng Wang",
+            "Zhewei Li",
+            "Yuanhe Tian",
+            "Quanming Yao",
+            "Shuxin Zheng"
+        ],
+        "submitted": "2026-12-18 11:54:03",
+        "source": "arxiv",
+        "comment": "22 pages, 4 figures",
+        "score": 9,
+        "keyword_reasons": [
+            "Found 'ranking' (score: +3)",
+            "Found 'rag' (score: +2)",
+            "Found 'recommend' (score: +1)",
+            "Found 'personalization' (score: +1)",
+            "Found 'rank' (score: +1)",
+            "Found 'search' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "CueMem: Discovering Shared Visual Cues in Large Image Collections",
+        "abstract": "Large visual collections contain recurring evidence that links images beyond their dominant content, enabling collection-level organization and exploration. In this paper, we define query-free shared visual cue discovery: given a large image collection, a model must identify image subsets grounded in recurring, interpretable visual cues and describe what each subset shares, without cue-specific queries or a predefined cue inventory. Conventional VLMs must recover sparse recurring evidence amid increasingly many distractors, yet standard token-level supervision does not directly separate supporting images from irrelevant ones. To study this problem, we introduce CueSel, a diagnostic benchmark with 4k packed collections and 73k human-filtered cue groups spanning object, appearance, instance, and scene cues. To overcome the lack of explicit support modeling, we propose CueMem, which transforms internal VLM query/key interactions into cue-induced image affinities and uses inferred supports to ground cue generation. It achieves 0.747 Pairwise Grouping F1 (PGF1), compared with 0.405 for the strongest supervised flat VLM. Its advantage over flat VLMs grows as cue support becomes sparse relative to the collection, indicating that explicit relation learning and support-conditioned generation help VLMs recover recurring evidence under increasing visual distraction. Data and code are coming soon.",
+        "url": "http://arxiv.org/abs/2612.30400v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30400v1",
+        "arxiv_id": "2612.30400v1",
+        "authors": [
+            "Zhiqiang Yuan",
+            "Liwei Yang",
+            "Chongyang Li",
+            "Qiwei Yan",
+            "Heqiang Yuan",
+            "Yang Liu",
+            "Kailin Lyu",
+            "Jie Zhou",
+            "Jinchao Zhang"
+        ],
+        "submitted": "2026-12-18 09:43:13",
+        "source": "arxiv",
+        "comment": "32 pages including supplementary material, 5 figures",
+        "score": 9,
+        "keyword_reasons": [
+            "Found 'query' (score: +3)",
+            "Found 'queries' (score: +3)",
+            "Found 'pairwise' (score: +3)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Design Debt in Neural Retrieval: Encoders Should Read Like BM25",
+        "abstract": "Neural retrievers are typically fine-tuned from general-purpose encoders, thereby inheriting design choices that were not made with retrieval in mind-what we call design debt. Whereas text generation depends on fine-grained linguistic features, we hypothesize that retrieval relies mainly on coarse-grained matching between queries and documents, so that encoders trained on raw text spend capacity modeling linguistic variation that retrieval does not need. We test that hypothesis by bringing the text normalization of classical lexical retrievers-case folding, stemming, and stopword and punctuation removal-to the neural retrieval stack. In a controlled setting, we apply it across the entire modeling pipeline: tokenizer training, encoder pretraining at three parameter scales (17M, 68M, and 150M), and fine-tuning as dense, late-interaction, and sparse retrievers. Beyond the efficiency gains from shorter input sequences, normalization makes encoders more effective at retrieval, as they operate on units better suited to matching. We then scale up this approach with modern pretraining data and retrieval training recipes, and release two encoders, Racine-xs at 17M parameters and Racine at 150M parameters, which reach state-of-the-art or very competitive results at their respective scales for all three retrieval architectures. In particular, the Racine late-interaction retriever reaches 58.7 nDCG@10 on BEIR-15, 1.5 points above the comparable ModernBERT-based LateOn model. Our results suggest that what an encoder reads matters as much as how it is trained, and that foundation models for retrieval should not simply inherit the design choices of general-purpose models.",
+        "url": "http://arxiv.org/abs/2612.31336v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.31336v1",
+        "arxiv_id": "2612.31336v1",
+        "authors": [
+            "Pierre Erbacher",
+            "Thibault Formal",
+            "Paulo Roberto Moura Junior",
+            "Cosimo Rulli",
+            "Sebastian Bruch"
+        ],
+        "submitted": "2026-12-18 18:50:06",
+        "source": "arxiv",
+        "comment": null,
+        "score": 8,
+        "keyword_reasons": [
+            "Found 'retriever' (score: +3)",
+            "Found 'queries' (score: +3)",
+            "Found 'retrieval' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "KNIT: Recovering the Passage That Top-k Truncation Cuts",
+        "abstract": "Retrieval-augmented generation (RAG) passes the top k passages of a retrieval pipeline to the LLM that answers. For a multi-hop question, the evidence is complete only when the top k holds every passage of the question's evidence chain. But top-k selection scores each passage on its own, by how well it matches the question. The passage that completes a chain is often linked to the others only through a bridge entity the question never names, so it ranks low and falls outside the top k. We introduce KNIT, a training-free layer that selects the top k as a set. KNIT keeps the pipeline's relevance scores and adds links between passages that share an entity, read from a graph built once per corpus. A graph stage selects 2k linked passages that together cover the question, and one LLM call keeps k of them. We apply one configuration, fixed on MuSiQue, to five published retrieval pipelines on five corpora. We measure chain completion: the share of questions whose top 5 holds the whole chain. KNIT raises it on all 25 pipeline-corpus pairs, significantly on 23. On the three Wikipedia corpora, the average gain is 10.6 to 13.7 points. KNIT improves even PropRAG, the strongest pipeline on Wikipedia, which already reads such a graph during retrieval. KNIT's gains carry over to question answering on Wikipedia: a 72B reader answers significantly more questions from KNIT's passages on 13 of the 15 Wikipedia pairs. On MuSiQue, our analysis shows that the graph stage's gain comes from the entity links rather than from diversity.",
+        "url": "http://arxiv.org/abs/2612.30020v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30020v1",
+        "arxiv_id": "2612.30020v1",
+        "authors": [
+            "Zongye Lyu",
+            "Yu Liu",
+            "Lizhen Qu"
+        ],
+        "submitted": "2026-12-18 04:27:02",
+        "source": "arxiv",
+        "comment": "49 pages, 12 figures, 33 tables. Submitted to ICLR 2027 (September 2026)",
+        "score": 8,
+        "keyword_reasons": [
+            "Found 'relevance' (score: +3)",
+            "Found 'rag' (score: +2)",
+            "Found 'retrieval' (score: +2)",
+            "Found 'rank' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "PolyClone: Probe-Anchored Multi-Domain Model Extraction",
+        "abstract": "The value of a large language model (LLM) lies in its breadth: one model translates, summarizes, writes code, and answers expert questions. Research on model extraction, however, still targets one domain at a time. This lags behind practice and understates the threat: an adversary wants an LLM's combined ability across many domains, not its performance on a single task. We present PolyClone, to our knowledge the first LLM extraction method that covers several domains under a single query budget. PolyClone works under a realistic threat model: the adversary holds only a few in-domain inputs per domain, the probes, and draws all other queries from a public out-of-domain pool. It is a framework that comprises a query selection rule and a training method, designed for multi-domain extraction. Its selection rule lets all domains choose one common set of pool queries that resemble their probes, so that a query that several domains need is bought once and no domain is neglected. Its training replays the few probes and keeps the student from overfitting to their labels. With 14 domains and three students, PolyClone raises agreement with the teacher, GPT-4o-mini, from 0.544 to 0.654. This gain is 1.8$\\times$ that of plain fine-tuning under the same budget and more than 4$\\times$ that of the best prior extraction method.",
+        "url": "http://arxiv.org/abs/2612.31139v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.31139v1",
+        "arxiv_id": "2612.31139v1",
+        "authors": [
+            "Jeonghyun Lee",
+            "Seungjin Ryu"
+        ],
+        "submitted": "2026-12-18 16:48:57",
+        "source": "arxiv",
+        "comment": "15 pages, 4 figures, 2 tables",
+        "score": 7,
+        "keyword_reasons": [
+            "Found 'query' (score: +3)",
+            "Found 'queries' (score: +3)",
+            "Found 'search' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research",
+        "abstract": "LLM agents can now implement new modeling ideas in hours, shifting the bottleneck in large-scale recommender systems from ideation to evaluation, where verifying a change in production still takes weeks to months. A common way to evaluate faster is to train on a random subsample of traffic, but random subsampling thins out the user-item interaction graph and degrades model quality. We instead propose the Regional Sandbox: train the unchanged production architecture on all data from one small, self-contained region, preserving dense local interactions at a fraction of the cost. Evaluated on the ranking model of a major short-form video platform, the Regional Sandbox matches production quality in a live regional experiment, whereas an equal-size random-subsample model significantly degrades satisfied user engagement. It trains an order of magnitude faster in streaming mode -- and nearly two orders of magnitude faster on a materialized snapshot -- while producing an offline signal with lower run-to-run noise and higher directional agreement with production than random subsampling. We further propose a multi-evaluator agent framework that coordinates sandbox and production evaluations through a shared journal, enabling engineers and LLM agents to find changes later adopted in production.",
+        "url": "http://arxiv.org/abs/2612.30146v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30146v1",
+        "arxiv_id": "2612.30146v1",
+        "authors": [
+            "Yi Wu",
+            "Klemen Kloboves",
+            "Ruixiao Sun",
+            "Daokun Jiang",
+            "Mengyu Fu",
+            "Yujie Zhou",
+            "Libo Wang",
+            "Yincheng Mao",
+            "Zhenrui Yue",
+            "Bhaswati Das Gupta",
+            "Sagar Savla",
+            "Xiaojie Dai",
+            "Liang Liu",
+            "Hong Yan"
+        ],
+        "submitted": "2026-12-18 06:38:07",
+        "source": "arxiv",
+        "comment": "8 pages, 2 figures, 4 tables",
+        "score": 7,
+        "keyword_reasons": [
+            "Found 'ranking' (score: +3)",
+            "Found 'recommend' (score: +1)",
+            "Found 'rank' (score: +1)",
+            "Found 'search' (score: +1)",
+            "Found 'recsys' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Zero-LLM Cross-Lingual Graph-Constrained MCP Dispatch: Non-Bijective Statutory Chaining, Split-Conformal Abstention, and the Linear-Readout Expressivity Dichotomy",
+        "abstract": "Routing queries across 22 Scheduled Languages to typed Model Context Protocol (MCP) tools exposes three failure modes: small language models incur cross-script schema drift and multi-second latency; flat vector indexes invert statutory supersession chains and sever Supreme Court precedent retrieval across the 2024 Indian Penal Code to Bharatiya Nyaya Sanhita transition; and uniform cosine thresholds fail under script-anisotropic floors. We present an embedded Rust property-graph framework (JanSetu-Graph on Samyama-Graph) unifying a Five-Mode Schema-Compiled NLQ and MCP Spectrum: direct clients, bi-encoder HNSW programs (Mode 1), fixed-head and dynamic decision models (Modes 2A--2C), generative MCP or Cypher models (Modes 3--4), and hybrid $G_{\\mathrm{esc}}$ cascades (Mode 5). From one embedding, Mode 1 probes parallel HNSW indexes over tool exemplars and entity slots, resolves $1{:}N$ splits, $M{:}1$ merges, and $1{:}0$ omissions via two-way disambiguation $\\mathcal{D}(\\mathbf{z}, s_0)$ with reverse precedent chaining, and bounds false dispatch via locally-studentized conformal calibration. Proving a Linear-Readout Expressivity Dichotomy, we show how Cypher-AST decision models close overlapping-tool and asymmetric role gaps without token decoding. Across 24 languages, 589 Supreme Court judgments, 31 biomedical tools, and 821 live-database queries on 11 graphs (2.85M nodes, 5.80M edges), we achieve 96.43--100.0% 24-language dispatch in 1.489 ms, 100.0% BNS and precedent recall, 97.5% biomedical Mode 2 accuracy, and 67.76% live-DB accuracy in 23.29 ms (70.36% vs. 21.50% for 7.6B Cypher), sustaining 68.33% under 4-graph merging where fixed heads drop to 0.0%.",
+        "url": "http://arxiv.org/abs/2612.29724v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.29724v1",
+        "arxiv_id": "2612.29724v1",
+        "authors": [
+            "Madhulatha Mandarapu",
+            "Sandeep Kunkunuru"
+        ],
+        "submitted": "2026-12-17 22:03:50",
+        "source": "arxiv",
+        "comment": "16 pages, 5 figures, 7 tables. Reproducible 5-mode NLQ and MCP dispatch benchmarks across JanSetu-24L, 589 CC-BY-4.0 Supreme Court of India judgments, BioMedQA, and an 821-query (701 single-domain + 120 hot-merged) live-database benchmark across 11 production graphs (8.64M elements). Code: https://github.com/samyama-ai/samyama-graph",
+        "score": 7,
+        "keyword_reasons": [
+            "Found 'queries' (score: +3)",
+            "Found 'ctr' (score: +2)",
+            "Found 'retrieval' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "AICC Bench: Do Full-Duplex Assistants Search When Needed and Deliver Correct Answers in Time?",
+        "abstract": "Two voice assistants can make opposite search decisions on the same follow-up and both be right. They can also start speaking at the same time and deliver the answer seconds apart. We introduce AICC Bench, a full-duplex dialogue benchmark that tracks the evidence available at each search decision and scores the answer heard by each deadline. Its 1,092 scripted English calls span web queries and six software products. For the same web follow-ups across different retrieval histories, one more search raises a text reader's accuracy by 36 percentage points when earlier results lack the required evidence and by less than one point when they contain it. Yet each of three full-duplex assistants skips retrieval on over a fifth of web questions with missing evidence. Pooling the three assistants' replies across both collections, we find that only half of the correct answers arrive within five seconds of question end, even though over three quarters of the late replies begin by two seconds. AICC Bench reveals when another search can help and when a prompt reply still leaves the caller waiting.",
+        "url": "http://arxiv.org/abs/2612.30293v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30293v1",
+        "arxiv_id": "2612.30293v1",
+        "authors": [
+            "Sungguk Cha"
+        ],
+        "submitted": "2026-12-18 08:29:32",
+        "source": "arxiv",
+        "comment": null,
+        "score": 6,
+        "keyword_reasons": [
+            "Found 'queries' (score: +3)",
+            "Found 'retrieval' (score: +2)",
+            "Found 'search' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Ask Once, Answer Many: Rethinking Shared Memory for Multi-User Agents Across Organizational Silos",
+        "abstract": "Workplace agents serving multiple users at once must gather evidence from colleagues' private silos under scarce attention budgets. We argue that shared memory here is decided upstream, at acquisition time. Asking narrowly for one user discards records needed by peers. Asking broadly and forwarding raw replies leaks peer records. We propose Verified Joint Inquiry (VJI), which asks wide and delivers narrow. A joint LLM planner issues one shared query per turn for several users, pooling replies in Shared Receipt Memory (L1). A deterministic, fail-closed relational router derives each user's Task-Scoped Working Memory (L2), attaching an audited certificate of declared-demand equivalence with zero raw fallback. Across all 47 eligible development-disjoint PeopleJoin-QA organizations at one query per turn, VJI beats batch individual planning by +9.31 pp (p=0.0006). This gain replicates across runs, payload fees, and a second model family. It narrows when three queries fit per turn or budgets relax, and reverses on wide-table multi-query schemas. On identical shared receipts, verified routing cuts cataloged exposure by 75.7% over raw forwarding and nearly halves tasks with same-table peer-row exposure left by column projection. It raises adversarial safe-accuracy on cataloged (+8.85 pp) and open-semantic (+16.81 pp) audits, with zero false deliveries across 5,575 empirical and 25,007 admitted fuzzing certificates (62,500 pairs, 40.01% acceptance). Against narrower single-task acquisition, pooling more L1 cells trades higher residual open-semantic disclosure for accuracy.",
+        "url": "http://arxiv.org/abs/2612.29983v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.29983v1",
+        "arxiv_id": "2612.29983v1",
+        "authors": [
+            "Xuhang Shi",
+            "Linyao Zheng",
+            "Zhifang Mao"
+        ],
+        "submitted": "2026-12-18 03:43:49",
+        "source": "arxiv",
+        "comment": null,
+        "score": 6,
+        "keyword_reasons": [
+            "Found 'query' (score: +3)",
+            "Found 'queries' (score: +3)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Rethinking Item Response Theory for LLM Evaluation with Item-Marginalized Maximum Likelihood",
+        "abstract": "Item Response Theory (IRT) is increasingly used to rank language models, analyze benchmarks, and reduce evaluation cost. Yet conventional IRT estimation was developed for a response matrix geometry with many examinees and comparatively few items. Modern LLM evaluation often reverses this regime, comparing a small number of models on hundreds or thousands of benchmark items. We study the consequences of this mismatch and develop item-marginalized IRT estimation as an alternative formulation which treats evaluated model abilities as fixed inferential targets and benchmark items as random effects. Across simulations calibrated to six benchmarks, we find a systematic geometry-dependent crossover. Conventional person-marginalized IRT performs better when models are abundant, whereas item marginalization becomes increasingly advantageous as the response matrix becomes item rich. With only 12 models, item marginalization reduces average Kendall ranking loss across six benchmarks by 56% relative to person marginalization. This advantage translates directly to efficient LLM evaluation. With only 12--40 calibration models, item-marginalized item selection reduces held-out ranking loss by 18%, enabling IRT-based benchmark distillation from only a few dozen fully evaluated models rather than requiring large historical response matrices. On real sparse response matrices, item marginalization also consistently improves ranking recovery over conventional IRT. Mechanism and robustness experiments attribute these gains to improved population generalization of item characteristics and show that the crossover persists across alternative IRT models and strongly non-Gaussian latent populations. These results suggest that the direction of marginalization should reflect the geometry and generalization target of the evaluation, making IRT better aligned with modern LLM evaluation.",
+        "url": "http://arxiv.org/abs/2612.29610v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.29610v1",
+        "arxiv_id": "2612.29610v1",
+        "authors": [
+            "Longwei Cong",
+            "Leon Camus",
+            "Sebastian Gombert",
+            "Zhifan Sun",
+            "Daniel Bengs",
+            "Hendrik Drachsler",
+            "Ulf Kroehne"
+        ],
+        "submitted": "2026-12-17 20:09:11",
+        "source": "arxiv",
+        "comment": "Accepted at ICLR 2027",
+        "score": 6,
+        "keyword_reasons": [
+            "Found 'ranking' (score: +3)",
+            "Found 'rag' (score: +2)",
+            "Found 'rank' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Internalizing Dense Recommendation Knowledge for Generative Recommendation via Progressive Transfer",
+        "abstract": "Generative recommendation (GR) has emerged as a promising paradigm for end-to-end item retrieval, directly generating semantic identifiers (SIDs) of target items from user interaction histories. Recent studies have highlighted the value of dense recommendation (DR) knowledge for improving performance in GR. However, existing approaches primarily exploit DR knowledge for SID learning or auxiliary dense retrieval, leaving its potential for training the generative model itself underexplored. We propose DEGET, a progressive Dense-to-Generative Transfer framework that integrates DR knowledge of dense matching into GR's native encoder-decoder architecture. DEGET first jointly optimizes the semantic projector and encoder through full-catalog dense matching, enabling them to capture user preference knowledge from DR. The learned projector is then used to quantize items into SIDs. With the entire encoder and dense item representations frozen, which preserve user preference knowledge learned from the full catalog, DEGET trains the decoder to express this dense knowledge through SID generation, thereby grounding the shared SID embeddings in DR knowledge. These SID embeddings are subsequently combined with the frozen item representations for SID-based history encoding, and joint encoder-decoder adaptation internalizes the transferred knowledge within GR. Extensive experiments on real-world datasets demonstrate substantial improvements over strong recommendation baselines. By preserving baseline SID tokenizers and applying DEGET's progressive transfer strategy, existing GR methods also achieve consistent performance gains. Our code is available at https://github.com/yxhuang-Jade/DEGET.",
+        "url": "http://arxiv.org/abs/2612.29601v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.29601v1",
+        "arxiv_id": "2612.29601v1",
+        "authors": [
+            "Yuxi Huang",
+            "Silin Zhou",
+            "Chenhao Wang",
+            "Rui Zhang",
+            "Shen Gao",
+            "Shuo Shang"
+        ],
+        "submitted": "2026-12-17 19:57:23",
+        "source": "arxiv",
+        "comment": "30 pages, 10 figures, 17 tables",
+        "score": 6,
+        "keyword_reasons": [
+            "Found 'dense retrieval' (score: +3)",
+            "Found 'retrieval' (score: +2)",
+            "Found 'recommend' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "MosaicRec: Diagnosing Specification Grounding and Set Construction in Recommendation Agents",
+        "abstract": "Recommendation agents can draw on user histories, item catalogs, and external tools to satisfy complex user requests. Their task is not merely to rank plausible items, but to construct recommendation sets that jointly satisfy constraints grounded in distributed evidence. End-to-end success alone cannot reveal whether an agent correctly grounded these constraints, constructed a compliant set, or recovered from an earlier error. We introduce MosaicRec, a benchmark that separates the post-retrieval recommendation pipeline into specification grounding and set construction, enabling separate evaluation of each stage and diagnosis of their interaction. It targets explicit requests that have a single executable reading, and it measures compliance with the request rather than preference alignment. MosaicRec contains held-out tasks from Goodreads and an independently constructed Amazon split, each paired with a solver-certified feasible specification. Its constraints include personalized predicates that require joining user histories with catalog metadata. The evaluation crosses predicted and gold specifications with language-model and exact constructors, checks specification safety through counterexample search, and compares model-generated recommendations with exact execution of the same cached specifications. This design reveals stage-specific weaknesses and cross-stage interaction. Under identical common gold specifications, Gemma 4 31B substantially outperforms a similar-sized Qwen3-32B model, revealing a gap in constrained set construction. Separately evaluating intermediate specifications and final recommendations shows that a model constructor that retains the original request and tools can return valid recommendations even when its written specification is unsafe; for GPT-5.6-sol, replacing this stage with exact execution of its predicted specifications reduces end-to-end success.",
+        "url": "http://arxiv.org/abs/2612.31020v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.31020v1",
+        "arxiv_id": "2612.31020v1",
+        "authors": [
+            "Zhiyi Shi",
+            "Xi Zhu",
+            "Kwan Kin Chan",
+            "Weijing Cheng",
+            "Ze Chen",
+            "Colin Zhuge-Mao",
+            "Bingxuan Li",
+            "Yuyang Ye",
+            "Shichao Zhu",
+            "Jimeng Sun",
+            "Quanzheng Li"
+        ],
+        "submitted": "2026-12-18 15:54:25",
+        "source": "arxiv",
+        "comment": "Accepted by ICLR 2027. Code and data: https://github.com/zhiyiscs/MosaicRec",
+        "score": 5,
+        "keyword_reasons": [
+            "Found 'retrieval' (score: +2)",
+            "Found 'recommend' (score: +1)",
+            "Found 'rank' (score: +1)",
+            "Found 'search' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Remembering What Still Holds: Deploying Versioned Memory for Advertiser Support",
+        "abstract": "Advertisers sometimes refer to a campaign by an account they no longer use. Our support assistant needs the old account ID to find the campaign, but recommending that account would be a mistake. We deployed a long-term memory system that distinguishes additions from replacements at write time. It keeps superseded records searchable and links them to their successors, so a query mentioning an old ID can retrieve the current account and dated excerpts from the conversation. In a two-week A/B test, a service expert reviewed replies for 200 returning accounts per arm. The share of reviewed replies that treated outdated information as current fell from 11.4% to 2.3%, while the share rated satisfactory rose from 64.2% to 72.8%. The new system processed updates in the background. Memory reads took 38 ms at the median and 92 ms at the 95th percentile.",
+        "url": "http://arxiv.org/abs/2612.30884v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30884v1",
+        "arxiv_id": "2612.30884v1",
+        "authors": [
+            "Ming Xu",
+            "Yiding Sun",
+            "Linfang Shang",
+            "Lingxiang Hu",
+            "Ning Zheng",
+            "Wei Xu"
+        ],
+        "submitted": "2026-12-18 14:45:18",
+        "source": "arxiv",
+        "comment": "8 pages, 2 figures, 5 tables. Code available at https://github.com/shibing624/memhub",
+        "score": 5,
+        "keyword_reasons": [
+            "Found 'query' (score: +3)",
+            "Found 'recommend' (score: +1)",
+            "Found 'search' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Degree-Corrected Motif Closure for Graph Contrastive Recommendation",
+        "abstract": "Graph-based recommender systems achieve reasonable performance by modeling user-item interactions as a bipartite graph and propagating collaborative signals via higher-order neigh borhoods. However, there is remain the key issue of sparse interaction sensitivity and pop ularity bias in existing graph collaborative filtering and graph contrastive learning methods. More specifically, high-degree items generally participate in various ways and local subgraphs, making it hard to find whether an observed motif is really informative or only a consequence of node degree. Toaddress this key limitation, we proposed a Degree-Null Motif Surprisal Closure model for recommendation. This method evaluates motif closures against a degree-preserving null expectation and retains only those closures that are surprising beyond popularity effects. Furthermore, a sparse motif-enhanced graph view is formed from retained closures and inte grated with a LightGCN-style recommendation backbone. Furthermore, it is optimized with a ranking loss and graph contrastive regularization. The proposed method preserves useful higher-order motif signals while reducing noisy signals from popular items with the help of comparing each and every motif structure with a degree-preserving null model.",
+        "url": "http://arxiv.org/abs/2612.30399v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30399v1",
+        "arxiv_id": "2612.30399v1",
+        "authors": [
+            "Muhammad Naeem",
+            "Jian Yu",
+            "Zardad Khan",
+            "Pola Wang",
+            "Zhizhong Liu",
+            "Guiling Wang"
+        ],
+        "submitted": "2026-12-18 09:42:55",
+        "source": "arxiv",
+        "comment": "22 pages, 9 figures",
+        "score": 5,
+        "keyword_reasons": [
+            "Found 'ranking' (score: +3)",
+            "Found 'recommend' (score: +1)",
+            "Found 'rank' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "The Cost of Comparing Coupled Generators for LLM-as-a-Judge Evaluation",
+        "abstract": "Pairwise evaluation of language models consumes resources both to generate responses and to judge their quality. Coupled sampling offers a way to reduce this cost by sharing randomness across generators. We study how to use this shared randomness to estimate the independent-output win probability at a target precision. Our approach compares outputs across independent coupled pairs. When both pairs contain matching responses, symmetry determines the average comparison score and the judgment is skipped. We combine this construction with adaptive stopping and characterize its generation and judgment costs in terms of the probability that coupled outputs differ. The analysis reveals a linear dependence for generation and a quadratic dependence for judgment when the error tolerance is small relative to this probability. Lower bounds establish both dependencies on the same instances. On E2E and CommonGen, the proposed method uses up to 59% fewer generated responses and 89% fewer distinct judgments than the best independent baselines at the same target precision.",
+        "url": "http://arxiv.org/abs/2612.30229v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30229v1",
+        "arxiv_id": "2612.30229v1",
+        "authors": [
+            "Dongsheng Luo",
+            "Wei Cheng"
+        ],
+        "submitted": "2026-12-18 07:39:13",
+        "source": "arxiv",
+        "comment": "Accepted to ICLR 2027. 24 pages, 2 figures",
+        "score": 5,
+        "keyword_reasons": [
+            "Found 'pairwise' (score: +3)",
+            "Found 'rag' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Say What You Want, Skip What You Don't: Steering Generative Recommenders via Decoupled Reading and Descendant Look-Ahead",
+        "abstract": "Generative recommenders decode items as semantic IDs (SIDs) from interaction history, yet users often express immediate preferences in natural language, including negations and mixed requests like \"something lighthearted, no politics.\" Fine-tuning the recommender on such requests causes request misreading: in diagnostic probes, polarity accuracy on held-out negation idioms falls from 67.6% to 40.0%, and single-polarity controllers cannot express mixed constraints. We propose ReqSteer, which keeps the recommender frozen and delegates parsing to a Compositional Request Reader scoring attributes and constraint count via textual entailment. Because SIDs form a finite catalog trie, Cumulative Descendant Look-Ahead aggregates over real descendant items so compliant candidates survive early beam pruning, while Co-Visitation History Support addresses user-agnostic tie-breaking. Under cross-annotation and dual-threshold evaluation on MIND, Beauty, and ML-25M, ReqSteer attains the highest positive satisfaction among frozen-backbone controllers in all three domains, outperforms a backbone-retrained controller sharing the same Reader on every ML-25M request metric and every Beauty ranking metric, improves joint satisfaction across all six MIND dual-condition groups, and transfers across five backbones and two domains without retraining.",
+        "url": "http://arxiv.org/abs/2612.29876v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.29876v1",
+        "arxiv_id": "2612.29876v1",
+        "authors": [
+            "Kairan Zhang",
+            "Haoran Wang",
+            "Xiongfeng Shan",
+            "Hanchong Chen",
+            "Xing Tang",
+            "Xiuqiang He"
+        ],
+        "submitted": "2026-12-18 01:59:34",
+        "source": "arxiv",
+        "comment": null,
+        "score": 5,
+        "keyword_reasons": [
+            "Found 'ranking' (score: +3)",
+            "Found 'recommend' (score: +1)",
+            "Found 'rank' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
+        "abstract": "Activation oracles (AOs) are models trained to answer natural-language questions about a model's activations. Here, we investigate to what extent activation oracles are suitable as chain-of-thought (CoT) monitors to flag potentially dangerous reasoning traces. Crucially, we study AOs' efficacy on CoT-related tasks, whether AOs are able to extract more information than surfaced in the reasoning trace, and to what extent trained monitors are robust against distribution shift. To facilitate our experiments, we introduce CoTWatch, a benchmark of seven mid-reasoning monitoring tasks labeled by the monitored model's own behavior, with a multilingual split in Chinese, German, Persian, and Swahili. Our results show that existing AOs encode more information than their supplied answers -- which we call the readout gap. To close this gap, we train MonitorAO as a multi-task CoT monitor. MonitorAO turns out to be the strongest and best-calibrated AO on CoTWatch, matches the average performance of task-specific linear probes, and outperforms a trained transcript monitor (TTM) that reads the surfaced reasoning trace at matched positions, though not one reading the full trace. On existing testbeds for AOs, MonitorAO scores similarly to or better than existing AOs. These results suggest that activation oracles are well-suited for CoT monitoring, which we deem particularly important as frontier models reason increasingly in latent space.",
+        "url": "http://arxiv.org/abs/2612.30946v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30946v1",
+        "arxiv_id": "2612.30946v1",
+        "authors": [
+            "Danial Namazifard",
+            "Peter Schneider-Kamp",
+            "Lukas Galke Poech"
+        ],
+        "submitted": "2026-12-18 15:12:33",
+        "source": "arxiv",
+        "comment": "34 pages, 6 figures, 32 tables. Data and models: https://huggingface.co/collections/namazifard/cotwatch",
+        "score": 4,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)",
+            "Found 'acl' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "SPA: A Structured Preference Attribution Framework for LLM-Based Explainable Recommendation",
+        "abstract": "Large language models (LLMs) provide a promising foundation for jointly performing recommendation and generating personalized explanations. However, fluent explanations do not necessarily reflect the preference evidence most relevant to a specific user--item interaction. Existing methods often aggregate multiple preference cues or select them based primarily on semantic relevance, without explicitly assessing how individual cues support the corresponding recommendation. To address this limitation, we propose SPA, a Structured Preference Attribution framework for LLM-based explainable recommendation. SPA first generates structured preference factors that preserve fine-grained aspect, opinion, polarity, and contextual information. It then employs a lightweight factor-conditioned scorer and Shapley attribution to quantify the interaction-specific support of each factor for the current prediction. Finally, SPA incorporates selected factors, signed attribution signals, and scorer-derived interaction representations into an LLM through continuous and textual conditioning, enabling joint recommendation and decision-aligned explanation generation. Experiments on two review-based datasets demonstrate that SPA improves both recommendation performance and explanation quality. Further ablation studies and attribution analyses validate the effectiveness of its main components and show that the generated explanations better capture interaction-relevant fine-grained preferences.",
+        "url": "http://arxiv.org/abs/2612.30909v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30909v1",
+        "arxiv_id": "2612.30909v1",
+        "authors": [
+            "Yuxiang Li",
+            "Yixin Song",
+            "Dazhong Shen",
+            "Chao Wang"
+        ],
+        "submitted": "2026-12-18 14:58:05",
+        "source": "arxiv",
+        "comment": null,
+        "score": 4,
+        "keyword_reasons": [
+            "Found 'relevance' (score: +3)",
+            "Found 'recommend' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "When Does Contrastive Distillation Help? Contrastive Learning Strategy and Student Architecture in Dialogue Summarization",
+        "abstract": "Contrastive distillation from large language model teachers has emerged as an effective method for training small language models on dialogue summarization tasks. However, prior work has primarily evaluated this approach on encoder-decoder student models with fixed training resources, leaving its dependencies on training strategy and student architecture largely unexamined. We conduct an empirical investigation of LLM as teacher contrastive distillation along these two axes. First, we evaluate margin based contrastive learning across four resource configurations on BART-Base, applying pairwise Wilcoxon signed rank tests to assess statistical robustness. Second, we extend the comparison to a decoder only student (Qwen2.5-0.5B) under the canonical configuration. Our analysis reveals that the benefit of contrastive learning over standard finetuning is resource dependent: it emerges robustly only under sufficient data and training duration, where contrastive learning trades lexical overlap for semantic quality gains. The architectural extension reveals that the decoder only student exhibits differential sensitivity to contrastive objectives, margin variants achieve competitive performance on coherence, BERTScore, and consistency but do not yield the same broad improvements observed in the encoder-decoder model.",
+        "url": "http://arxiv.org/abs/2612.30771v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30771v1",
+        "arxiv_id": "2612.30771v1",
+        "authors": [
+            "Fadhlan Nazhif Azizy",
+            "Ahmad Rizki",
+            "Ayu Purwarianti",
+            "Muhammad Fadhil Amri",
+            "Ganjar Widiatmansyah",
+            "Evan Purnama"
+        ],
+        "submitted": "2026-12-18 13:40:52",
+        "source": "arxiv",
+        "comment": "Accepted version of the paper published in the 2026 13th International Conference on Advanced Informatics: Concepts, Theory and Applications (ICAICTA), Kampar, Malaysia, Oct. 20-21, 2026. 6 pages, 2 figures, 5 tables. Code: https://github.com/buatanalan/SLMCSDialogueSumm",
+        "score": 4,
+        "keyword_reasons": [
+            "Found 'pairwise' (score: +3)",
+            "Found 'rank' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Gated Task Arithmetic: Controlling Task-Specific Input Information Flow in Model Merging",
+        "abstract": "Data-free model merging combines multiple fine-tuned models into a single model without access to the original training data. A central challenge is to preserve task-specific knowledge while reducing interference among task vectors. Existing methods typically modify task vectors without explicitly controlling which input representations they act on. After merging, each task vector may therefore act on representations associated with other tasks. We propose Gated Task Arithmetic (GTA), which assigns a task-specific input gate $G_t$ to each task vector $τ_t$. GTA forms the gated task vector $\\widetildeτ_t = τ_t G_t$ and sums the gated task vectors. Each task-preserving and interference-suppressing gate (PSI-Gate) aims to preserve input representations of its own task while suppressing those of other tasks. We derive surrogate inputs from the scaled right singular vectors of each task vector. Starting from the identity matrix, we optimize each gate for a finite number of steps using a PSI surrogate loss defined on these inputs. The gates are absorbed into the merged weights, so they require no additional computation at inference time. Under row-shared Adam-type updates, we characterize the identity-preserving spectral bias of this finite-step optimization. We also show that the optimal PSI-Gates yield the closed-form ACTMat merge when task-vector Gram matrices are used as covariance estimates. We evaluate GTA on ViT models for image classification, LLaMA models for text classification, and Qwen2 models for reasoning. On the 20-task ViT-B/16 benchmark, GTA achieves an average accuracy of 83.38% and a task recovery rate of 74.1%, compared with 78.31% and 58.1% for TSV.",
+        "url": "http://arxiv.org/abs/2612.30663v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30663v1",
+        "arxiv_id": "2612.30663v1",
+        "authors": [
+            "Seungho Lee",
+            "Kyungsu Lee",
+            "Zuchi Bazarvaani",
+            "Jeongmin Ahn",
+            "Insuk Seo",
+            "Inho Kang",
+            "Seung-Hoon Na"
+        ],
+        "submitted": "2026-12-18 12:54:10",
+        "source": "arxiv",
+        "comment": "58 pages, 9 figures, 30 tables",
+        "score": 4,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)",
+            "Found 'ctr' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Retrieval-Augmented Modular Prompt Tuning for Low-Resource Data-to-Text Generation",
+        "abstract": "Data-to-text (D2T) generation describes the task of verbalizing data, often given as attribute-value pairs. While this task is relevant for many different data domains beyond the traditionally well-explored tasks of weather forecasting, restaurant recommendations, and sports reporting, a major challenge to the applicability of data-to-text generation methods is typically data sparsity. For many applications, there is extremely little training data in terms of attribute-value inputs and target language outputs available for training a model. Given the sparse data setting, recently developed prompting methods seem most suitable for addressing D2T tasks since they do not require substantial amounts of training data, unlike finetuning approaches. However, prompt-based approaches are also challenging, as a) the design and search of prompts are non-trivial; and b) hallucination problems may occur because of the strong inductive bias of these models. In this paper, we propose a retrieval-augmented modular prompt tuning () method, which constructs prompts that fit the input data closely, thereby bridging the domain gap between the large-scale language model and the structured input data. Experiments show that our method generates texts with few hallucinations and achieves state-of-the-art performance on a dataset for drone handover message generation.",
+        "url": "http://arxiv.org/abs/2612.30538v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30538v1",
+        "arxiv_id": "2612.30538v1",
+        "authors": [
+            "Ruitao Feng",
+            "Xudong Hong",
+            "Mayank Jobanputra",
+            "Mattes Warning",
+            "Vera Demberg"
+        ],
+        "submitted": "2026-12-18 11:23:55",
+        "source": "arxiv",
+        "comment": null,
+        "score": 4,
+        "keyword_reasons": [
+            "Found 'retrieval' (score: +2)",
+            "Found 'recommend' (score: +1)",
+            "Found 'search' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "MappedAttention: Grouping Similar Keys into Virtual Pages for Sparse Attention",
+        "abstract": "Native sparse attention cuts attention cost by grouping tokens into pages, scoring one router key per page and attending only to the top pages. Each router has to scan every key at each decode step; for example, at one million tokens, the routers occupy 32.3% of each Qwen4-35B-A3B decode step at the batch size of 32. Enlarging contiguous pages can accelerate the scan but mixes unrelated neighboring tokens and dilutes page context. We present MappedAttention, a training-free router that enlarges pages with coherent page keys while retaining performance across multiple models on different tasks. Specifically, we propose a causal online rule to group similar blocks into virtual pages based on key similarity and rotary span with a local adjacency bonus without moving the KV cache. Split-plane NVFP4 page keys with a split refresh cadence further cut router key reads by 12.64x. At one million tokens, the in-model router runs 7.88x faster and the decode step runs 1.39x faster than its original instance. Qwen4 averages 77.6% over five reasoning, long-code and retrieval tasks, against 76.3% with its original router and 75.8% with enlarged contiguous pages. Without any calibration, MappedAttention can be generalized to DeepSeek-V4-Flash and GLM-5.3-Flash and sparsifies the full-attention layers of three hybrid models.",
+        "url": "http://arxiv.org/abs/2612.30315v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30315v1",
+        "arxiv_id": "2612.30315v1",
+        "authors": [
+            "Xiangzhong Ye",
+            "Qiuzhen Lin",
+            "Xiangtao Li",
+            "Ka-Chun Wong"
+        ],
+        "submitted": "2026-12-18 08:49:18",
+        "source": "arxiv",
+        "comment": "17 pages, 3 figures",
+        "score": 4,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)",
+            "Found 'retrieval' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Same Image, Different Ranking: Task Formulation Matters in MLLM Evaluation",
+        "abstract": "Multimodal Large Language Models (MLLMs) are typically evaluated using benchmark scores that are often interpreted as stable measures of model capability. In this work we demonstrate inconsistencies in the VLM/MLLM performance measures in popular benchmarks. Instead, rankings tend to align with benchmark identity. That is, tasks within a single benchmark, even those targeting different capabilities, yield similar model rankings. % Crucially, we identify \\emph{task formulation}, the textual definition of the task input and output format, as a source of such discrepancies. To study this, we construct controlled variants of benchmarks, holding the visual content and semantic goal fixed for each item, while varying the task formulation (binary, multiple-choice, or open-ended). We demonstrate that this change can substantially alter model success on the same example, the resulting overall model rankings\\rev{, and on items verified to be semantically equivalent across formulations. Model rankings are therefore conditional on task formulation: a single-format ranking reflects performance under that formulation, not a formulation-independent measure of capability}. % A natural response is to evaluate tasks under multiple formulations, but this substantially increases evaluation costs. To mitigate this, we propose a {\\em formulation-aware subset selection} based on {Item Response Theory} (IRT). This approach efficiently approximates multi-formulation evaluation using compact subsets, which we confirm recover the performance trends as the full matrix\\rev{, and better preserve worst-case agreement across formulations than standard IRT or random selection}. % We conclude that reliable MLLM evaluation must account for variation across task formulations\\rev{, with leaderboards reporting formulation-conditional rankings}, and offer an effective and efficient protocol to do so.",
+        "url": "http://arxiv.org/abs/2612.29722v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.29722v1",
+        "arxiv_id": "2612.29722v1",
+        "authors": [
+            "Aviya Maimon",
+            "Issar Tzachor",
+            "Amir David Nisan Cohen",
+            "Rami Ben-Ari",
+            "Reut Tsarfaty"
+        ],
+        "submitted": "2026-12-17 22:02:12",
+        "source": "arxiv",
+        "comment": null,
+        "score": 4,
+        "keyword_reasons": [
+            "Found 'ranking' (score: +3)",
+            "Found 'rank' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Villanova-2B: European Open Multilingual and Multimodal Language Models",
+        "abstract": "The rapid progress of large language models has been concentrated in English-centric, often closed systems, leaving many European languages underserved and limiting the transparency, sovereignty, and reproducibility that open development affords. To help close this gap, we present Villanova-2B, a family of open language models focusing on five European languages (English, German, French, Italian, and Spanish), spanning text and vision-language understanding. We describe the full development pipeline: the pre-training of a 2.4-billion-parameter base model on 4.4 trillion tokens across three sequential phases; an instruct model obtained via Supervised Fine-Tuning on a curated multilingual mixture of 1.7M instruction-response pairs; and a Vision-Language model trained with a two-stage LLaVA-style recipe spanning general and document VQA, diagram understanding, captioning, and multilingual visual instruction following. A central concern across every stage is licensing compliance: we audit and, where necessary, regenerate training data to exclude content produced by proprietary models whose terms prohibit their use for pre-training, relying only on permissively licensed open-weight models, so that all released checkpoints are suitable for both research and commercial use. Villanova-2B-Base-2603 achieves the highest multilingual benchmark average among open models of comparable size, Villanova-2B-2603 leads all fully open models, and Villanova-2B-VL-2603 constitutes the first European licensing-audited vision-language model at this size. We report the architectural choices, training strategies, and benchmark evaluations for each stage, and release all resulting checkpoints to support transparent reuse and adaptation by the community.",
+        "url": "http://arxiv.org/abs/2612.31152v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.31152v1",
+        "arxiv_id": "2612.31152v1",
+        "authors": [
+            "Stefano Simonazzi",
+            "Kamyar Zeinalipour",
+            "Matteo Gabburo",
+            "Daniela Baiamonte",
+            "Elena Fano",
+            "Andrea Zugarini"
+        ],
+        "submitted": "2026-12-18 17:01:01",
+        "source": "arxiv",
+        "comment": "16 pages, 11 tables. CLiC-it 2026: Twelfth Italian Conference on Computational Linguistics, September 14-16, 2026, Palermo, Italy",
+        "score": 3,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)",
+            "Found 'search' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Beyond Weight Reconstruction: Layer-Wise Compression Sensitivity in Large Language Models",
+        "abstract": "Post-training compression via low-rank matrix factorizations and tensor networks offers an efficient way to reduce the memory and inference costs of large language models (LLMs) without retraining. However, standard decompositions minimize unweighted reconstruction error in weight space, overlooking the anisotropic nature of input activation distributions. Through layer-wise sensitivity analyses, we show that functional degradation under compression is highly non-uniform across transformer depth, with specific layers exhibiting extreme fragility. Most notably, compressing the layer-2 MLP of Qwen3-1.7B triggers catastrophic functional collapse even at low compression ratios, an anomaly missed by conventional weight-space diagnostics, yet sharply exposed by activation- and Fisher-weighted error metrics. To address this discrepancy within tensor-network compression, we introduce the Activation-Aware Matrix Product Operator (AMPO), a post-training formulation that rescales input channels using empirical activation statistics prior to sequential TT-SVD truncation and compensates for the scaling at inference time without fine-tuning, alongside a gradient-derived, Fisher-like extension (FWMPO). Through controlled, rank-matched comparisons against matrix factorizations (SVD and ASVD) across Qwen3-1.7B and Qwen3-8B, spanning single-layer sweeps and simultaneous multi-layer compression at 10% and 20% global parameter reduction, we demonstrate that AMPO prevents catastrophic collapse in acutely sensitive layers and consistently lowers perplexity over weight-only MPO on WikiText-2 and Penn Treebank. Nevertheless, gains across the broader network remain modest and residual fragility persists in early attention layers, indicating that effective post-training compression requires pairing functional preconditioning with sensitivity-aware rank allocation.",
+        "url": "http://arxiv.org/abs/2612.30995v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30995v1",
+        "arxiv_id": "2612.30995v1",
+        "authors": [
+            "Jorge Martínez Martín",
+            "Jordi Duch",
+            "Alejandro Mata Ali",
+            "Miguel Franco Hernando",
+            "Sergio Muñiz Subiñas",
+            "Javier Sedano",
+            "Kevin Monsálvez Pozo"
+        ],
+        "submitted": "2026-12-18 15:41:49",
+        "source": "arxiv",
+        "comment": "15 pages, 4 figures",
+        "score": 3,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)",
+            "Found 'rank' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Language Differences in Large Language Model Responses to Personality Assessment using Situational Judgment Tests: Evidence for partial cross-language consistency of ChatGPT using a Situational Judgement Test (SJT) to measure personality",
+        "abstract": "Research on the output of large language models (LLMs) when prompted with personality measures developed for the assessment of human personality has pinpointed the problem of demanding introspection from a model designed to make predictions from context. In order to systematically study typical LLM behavior along a psychologically meaningful concept in a contextualized setting, we assess the output of a legacy model (GPT-3.5 Turbo) when repeatedly prompted over 100 calls with a Situational Judgement Test (SJT) developed for the measurement of Big-Five personality facets in humans in two language conditions (German vs. English). While no uniform mimicry of human derived SJT scores is observed, repeated calls appear temporally reliable. A Bayesian item-level model shows little evidence for a language effect on SJT-responses for three out of the Big-Five personality facets included. Additionally, descriptive facet ordering (O > C > A > E > N) repeats across language condition and posterior contrasts reveal that language gaps across identical facets appear smaller than average within language gaps across all facets. These results point toward some behavioral regularity of GPT-3.5 Turbo responses across language conditions in the context of human personality facets and tackle the methodological challenges of applying human-derived behavioral descriptors to the non-human substrate.",
+        "url": "http://arxiv.org/abs/2612.30924v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30924v1",
+        "arxiv_id": "2612.30924v1",
+        "authors": [
+            "Maximilian Paul",
+            "Patrick Mussel"
+        ],
+        "submitted": "2026-12-18 15:04:12",
+        "source": "arxiv",
+        "comment": null,
+        "score": 3,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)",
+            "Found 'search' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "SonoArena: Formulating and Benchmarking Agentic Decision-Making in Ultrasound Examination",
+        "abstract": "Ultrasound examination is a sequential decision-making process: a sonographer interprets the evidence acquired so far, decides where to scan next, and stops once the evidence is sufficient. Previous work on ultrasound AI has largely overlooked this decision loop. In this work, we formulate ultrasound examination as a partially observable Markov decision process (POMDP), in which diagnostic evidence is revealed only when the corresponding acquisition action is taken. Building on this formulation, we introduce SonoArena, an interactive benchmark in which ultrasound agents sequentially acquire diagnostic evidence and decide what to report. We theoretically characterize the operating regimes of different policy types, which is then supported by the empirical results. We benchmark 24 Large Language Model (LLM)-based policy configurations, spanning general-purpose and task-trained policies. The strongest task-trained policy outperforms the evaluated baselines overall, but remains below the reference, leaving room for more targeted training methods. These results demonstrate the necessity and feasibility of evaluating and training ultrasound agents not only by how well they interpret acquired observations, but also by whether they can make the right decision about what to acquire to support their conclusions. Code is available at https://github.com/ale256/SonoArena.",
+        "url": "http://arxiv.org/abs/2612.30897v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30897v1",
+        "arxiv_id": "2612.30897v1",
+        "authors": [
+            "Anjie Le",
+            "Zhiyuan Zhu",
+            "Can Peng",
+            "Jacques Souquet",
+            "Xin Yang",
+            "Cheng Ouyang",
+            "J. Alison Noble"
+        ],
+        "submitted": "2026-12-18 14:51:34",
+        "source": "arxiv",
+        "comment": "Published as a conference paper at ICLR 2027. 57 pages",
+        "score": 3,
+        "keyword_reasons": [
+            "Found 'ltr' (score: +3)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Where to Recompute: Learning Recoverability for Compute-Efficient LLM Reasoning",
+        "abstract": "Test-time computation strengthens large language model reasoning only when the additional work changes the answer that the system ultimately returns, so deciding where and how much to recompute is central to compute-efficient inference. Existing methods face two challenges in making this decision. First, they target candidate correctness, continuation progress, or search coverage, yet a frozen selector can reject a repair or let a higher-scoring error replace a correct answer, so better generation does not by itself yield a better returned answer. Second, question-level allocation does not directly estimate the post-selection value of retaining a particular prefix and assigning it a continuation budget. To address the first challenge, we propose Recoverability-Aware Value of Computation (RAVEC), which learns the post-selection repair and damage of each prefix intervention from randomized same-parent interventions with a frozen generator and selector, and we prove a selector-gating identity under which changing only the selector can reverse the optimal intervention. To address the second challenge, we develop finite-horizon control over reopening positions, suffix budgets, and stopping, prove that path information improves on the best coarser policy exactly when its decision value exceeds estimation regret, and sharpen within-parent action ordering through parent-centered fitting without additional rollouts. Across 14 open models and 12 benchmarks, RAVEC improves core macro accuracy over adapted persistent-pool search (PB-SMC) by 1.34 points on average at equal expected operations, and at matched accuracy it reduces computation by 20.8% on MATH-500 and 25.4% on LiveCodeBench, and by 8.9% and 10.2% relative to a tuned full-pool PB-SMC variant with broader historical-prefix access.",
+        "url": "http://arxiv.org/abs/2612.30824v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30824v1",
+        "arxiv_id": "2612.30824v1",
+        "authors": [
+            "Haoyu Wang",
+            "Guangyuan Dong",
+            "Xiaoguang Zhu",
+            "Jiachen Luo",
+            "Haoran Liu",
+            "Liang He"
+        ],
+        "submitted": "2026-12-18 14:10:07",
+        "source": "arxiv",
+        "comment": "59 pages, including appendices",
+        "score": 3,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)",
+            "Found 'search' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Context or Mini-Labels? The Utility and Limits of Unlabeled Text in LLM Classification",
+        "abstract": "Large language models (LLMs) can use unlabeled text as natural language context for classification without updating their parameters. Motivated by the role of context in social science research, we examine whether unlabeled texts from the same corpus improve classification across three datasets, three LLMs, and three retrieval depths. Of the 81 metric comparisons in the main experiment, 21 yielded 95% paired bootstrap intervals entirely above zero, all for the small model. The effect of retrieving more texts varied by task. Across datasets, semantic neighbors shared the target label more often than expected under independence. In seven of the nine model-dataset combinations, label agreement showed a clear positive association with classification correctness. Semantic similarity showed no such association in any combination. Adding context clearly strengthened the association with label agreement in only one combination. These findings suggest that the value of unlabeled text for classification may lie in the implicit labels it conveys. An LLM's ability to process natural language directly does not guarantee that this information will improve classification.",
+        "url": "http://arxiv.org/abs/2612.30587v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30587v1",
+        "arxiv_id": "2612.30587v1",
+        "authors": [
+            "Yong Guo"
+        ],
+        "submitted": "2026-12-18 12:03:10",
+        "source": "arxiv",
+        "comment": "38 pages, 6 figures, including appendices",
+        "score": 3,
+        "keyword_reasons": [
+            "Found 'retrieval' (score: +2)",
+            "Found 'search' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Evaluating Tranquillitatis in Omega-1B: Whole-Book Prediction and Exact Recall with 2 KiB of State per Stream",
+        "abstract": "We evaluate whole-book prediction and exact recall in Omega-1B, which retains 2 KiB of history per stream. Between 2 billion and 10 billion continuation targets, pooled loss fell from 2.71052 to 2.33277 bits per byte (BPB) on 100 PG-19 test books and from 2.72016 to 2.33394 on 24 screened books. Every book improved. On 1,283 reserved LAMBADA examples, exact completions rose from zero to one. The last 32 tokens sufficed for that answer. Changing a digit 4,096 tokens before a query altered the output distribution in all 144 synthetic pairs. The later model answered both versions correctly in zero pairs on its own and 112 pairs with explicit records. In a separate comparison, six models with about 2.55 million parameters each saw the same 524,288 training targets. On 192 new documents, Omega and RWKV-7 had the two lowest pooled BPB values (2.6121 and 2.6532).",
+        "url": "http://arxiv.org/abs/2612.29956v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.29956v1",
+        "arxiv_id": "2612.29956v1",
+        "authors": [
+            "Yide Lin",
+            "for the WhiteMoonsoil Omega-Lab Research Team"
+        ],
+        "submitted": "2026-12-18 03:18:03",
+        "source": "arxiv",
+        "comment": "12 pages, 3 figures, 23 tables. Technical report, revision 1.4 RC2",
+        "score": 3,
+        "keyword_reasons": [
+            "Found 'query' (score: +3)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Delta Steering: Can RLVR Math Reasoning Transfer Across Models?",
+        "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) can substantially improve the mathematical reasoning performance of large language models. Recent work shows that some of these improvements are concentrated in low-rank weight updates, which raises a natural question: can we extract these updates and transfer them to another model without retraining it? We study this question using Qwen2.5-1.5B models. First, we show that a rank-1 weight update has two parts: an output direction $u$ and an input-dependent scale $v^\\top x$ (Proposition 1). Next, we compare this scale in the source and target models. Its magnitude in the target is, on average, 45.6% of its magnitude in the source, and its sign differs in 12.0% of the projection-problem comparisons. However, replacing the target scales with source-derived scales performs no better than shuffling the source scales across problems. Thus, this simple scale mismatch does not explain the transfer behavior. Finally, we use the output directions obtained from Singular Value Decomposition (SVD) as residual-stream steering vectors, an approach we call Delta Steering. On a disjoint 400-problem MATH500 evaluation partition, Delta Steering improves accuracy by 2.25 percentage points, but the difference is not statistically significant (exact McNemar $p=0.298$). Our results provide a framework for studying low-rank RLVR transfer, while showing that reliable cross-model improvement remains an open problem.",
+        "url": "http://arxiv.org/abs/2612.29747v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.29747v1",
+        "arxiv_id": "2612.29747v1",
+        "authors": [
+            "Subrahmanyam Arunachalam",
+            "Karthik Ragunath Ananda Kumar"
+        ],
+        "submitted": "2026-12-17 22:29:33",
+        "source": "arxiv",
+        "comment": "11 pages, 9 figures, 8 tables",
+        "score": 3,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)",
+            "Found 'rank' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "jina-embeddings-v5.1-omni: Improving Embeddings Across Tasks and Modalities",
+        "abstract": "We introduce jina-embeddings-v5.1-omni-nano (0.95B parameters) and jina-embeddings-v5.1-omni-small (1.56B), two omni-modal embedding models for text, image, documents, video and audio. We evaluate both models on five benchmarks spanning text, image, audio, video and mixed modalities (MTEB Multilingual v2, MIEB, MAEB, MVEB and MMEB-V3). We extend jina-embeddings-v5-omni through staged continued training while mitigating forgetting of existing capabilities. Whereas v5-omni trains only modality projectors, we further train the projectors, introduce LoRA adapters into the vision and audio encoders, and adapt the text task LoRAs. Document-selective self-distillation preserves visual document retrieval, and supervised and label-anchored contrastive losses improve classification. We also expand the scale and diversity of the multimodal training data. Relative to v5-omni, the five-benchmark mean increases by 5.3 points on jina-embeddings-v5.1-omni-nano and 3.3 points on jina-embeddings-v5.1-omni-small, led by video (+12.0 and +8.4), while multilingual text and visual document retrieval performance are maintained. Merging the task adapters retains the exact model architecture of v5-omni, and the embeddings support Matryoshka truncation and low-bit quantization.",
+        "url": "http://arxiv.org/abs/2612.31221v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.31221v1",
+        "arxiv_id": "2612.31221v1",
+        "authors": [
+            "Florian Hönicke",
+            "Saba Sturua",
+            "Quentin Herreros",
+            "Michael Günther",
+            "Andreas Koukounas",
+            "Georgios Mastrapas",
+            "Mohammad Kalim Akram",
+            "Maximilian Werk",
+            "Han Xiao"
+        ],
+        "submitted": "2026-12-18 17:48:26",
+        "source": "arxiv",
+        "comment": "22 pages, 4 figures, 14 tables",
+        "score": 2,
+        "keyword_reasons": [
+            "Found 'retrieval' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Joint Runtime Optimization of Expert Count and Precision for Efficient On-Device MoE Inference",
+        "abstract": "Mixture-of-Experts (MoE) models offer high model capacity with relatively low computation per token, making them attractive for on-device large language model inference. However, their large memory footprint necessitates expert offloading on memory-constrained devices, where storage I/O remains a major bottleneck despite caching and prefetching. Existing approaches reduce expert weight demand through expert skipping and mixed-precision quantization, but largely leave the input-dependent trade-off between expert count and precision underexplored at runtime.\n  We present an on-device MoE inference system that jointly optimizes expert count and per-expert precision for each token and MoE layer under a shared average bit budget. Our system employs calibration-aware error prediction to evaluate candidate configurations without executing their experts, and combines phase-aware sensitivity estimation with online budget control to adaptively allocate bits across tokens and layers. Experiments with Qwen3-30B-A3B on Jetson Orin Nano and Google Pixel 11 demonstrate 2.45-4.15x decoding speedups and reduces decoding energy per token by 49.9-73.8% compared with uniform 4-bit quantization, while limiting average accuracy loss to 1.31-3.02 percentage points relative to BF16. Compared with dynamic precision allocation using empirically optimized fixed expert counts, our approach achieves 2.52-5.20 percentage points higher average accuracy across four benchmarks at matched bit budgets and faster inference at comparable accuracy. Compared with MoE-APEX, a recent state-of-the-art expert offloading system with adaptive expert precision and skipping, our system achieves an average decoding speedup of 2.25x across both devices with only a 1.44 percentage point reduction in generation benchmark accuracy.",
+        "url": "http://arxiv.org/abs/2612.31103v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.31103v1",
+        "arxiv_id": "2612.31103v1",
+        "authors": [
+            "Changjo Lee",
+            "Suhwan Kim",
+            "Myeonggyun Han"
+        ],
+        "submitted": "2026-12-18 16:31:32",
+        "source": "arxiv",
+        "comment": null,
+        "score": 2,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "When Does Grammar Help Quantum Natural Language Processing? A Controlled Study of Hindi Sentiment and Negation",
+        "abstract": "Quantum natural language processing (QNLP) in the DisCoCat tradition uses grammatical reductions to compose word representations. Whether that structure improves prediction, rather than merely defining a circuit, remains an empirical question. We examine Hindi sentiment using 700 manually typed sentences across seven constructions, of which 696 pass grammatical verification. A fixed-width hybrid classifier couples a frozen lexical model to a grammar-conditioned quantum residual. Across five seeds, two qubit widths and eight evaluation settings, none of 96 matched comparisons detects a grammar benefit. Thirty negation pairs likewise show no improvement. The lexical classifier alone lies within 0.01 macro-F1 of the hybrids, while the circuit encodes only 16--26 distinct interaction patterns. We prove a prediction-stability bound for the residual design: only 13.4\\% of evaluated inputs lie within the band in which the circuit can change the base decision. Direct DisCoCat classifiers also perform poorly on the main corpus, where held-out vocabulary coverage is limited. In closed-vocabulary diagnostics, grammar-aware quantum models distinguish grammatical roles: for sentiment conditioned on whether a woman was harmed, accuracy reaches 99.1\\%, compared with 91.4\\% for sequential and 90.8\\% for bag-of-words quantum models. A classical word-pair classifier reaches 100\\%, so these results do not establish quantum-specific improvement. Hardware comparisons on three IBM processors show inconsistent directions of grammar effects. These findings distinguish conditions under which grammatical information matters from evidence that a quantum implementation is necessary.",
+        "url": "http://arxiv.org/abs/2612.30698v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30698v1",
+        "arxiv_id": "2612.30698v1",
+        "authors": [
+            "Gautami Sanjay Naik",
+            "Krishna Bhatia",
+            "Aswath Babu"
+        ],
+        "submitted": "2026-12-18 13:15:52",
+        "source": "arxiv",
+        "comment": "7 figures. Accepted at the QNLP workshop at ICON 2026",
+        "score": 2,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "RIGI-1: Hill-Climbing Medicine",
+        "abstract": "We present RIGI-1, a 122B-parameter assistant for healthcare professionals that rivals frontier models. Across nine medical benchmarks, seven of them public, RIGI-1 scores 72.9 on average, up from 64.4 for its base model, Qwen3.5-122B, and within 1.4 points of GPT-6.1 Sol, the highest-scoring model in our evaluation. RIGI-1 has the highest mean score among the open-weight medical models we evaluate, including one several times its size. On MEDEC, NOHARM, AgentClinic and SCT-Public, it scores highest of all models evaluated. Its estimated serving cost per token is about one-fifteenth of the API price for GPT-6.1 Sol. To obtain a reliable training signal for the complex, open-ended work of healthcare professionals, we develop a pipeline that turns simulated patient records, clinical guidelines and existing datasets into automatically scored tasks. Together with healthcare professionals, we design 53 task families with more than 500,000 distinct tasks. They range from calculating a risk score and drafting a clinical note to flagging an unsafe dose unprompted and reasoning over the full record of a patient. We train RIGI-1 on these tasks over eight rounds of agentic reinforcement learning, interleaved with policy distillation.",
+        "url": "http://arxiv.org/abs/2612.30445v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30445v1",
+        "arxiv_id": "2612.30445v1",
+        "authors": [
+            "Saikiran Akkapaka",
+            "Elias Baumann",
+            "Bogdan Danciu",
+            "Imant Daunhawer",
+            "Joost van Doorn",
+            "Alice Driessen",
+            "Nils Eckstein",
+            "Jonas Erb",
+            "Tomas Feith",
+            "Max Feucht",
+            "Zsombor Fülöp",
+            "Ioannis Gatopoulos",
+            "Polytimianna Gkotsi",
+            "Vansh Gupta",
+            "Nicolas Känzig",
+            "Pei Li",
+            "Emil Malmsten",
+            "Eric Marcus",
+            "Josef Nagelschmidt",
+            "Louis Niederlöhner",
+            "Leon Peric",
+            "Moritz Platscher",
+            "John Rahmon",
+            "Daan Schouten",
+            "Gijs Smit",
+            "Marie Stettler",
+            "Martynas Subonis",
+            "Fei Tang",
+            "Kiril Vasilev",
+            "Steffen Wolf"
+        ],
+        "submitted": "2026-12-18 10:14:57",
+        "source": "arxiv",
+        "comment": null,
+        "score": 2,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "VQ-LLMTS: Vector Quantization-based Large Language Models for Time Series Forecasting and Understanding",
+        "abstract": "Integrating continuous time series with a discrete language-model vocabulary requires a representation that supports both numerical patterns and textual context. We propose VQ-LLMTS, which learns hierarchical temporal codes through residual vector quantization and adds them to an LLM's input and output vocabulary. A hybrid synthetic generator trains the temporal codebooks, followed by joint next-token alignment on synthetic tasks and real-world univariate series. The generative model produces text and temporal tokens through a shared head; a separately adapted regression variant provides numerical forecasts. Evaluation distinguishes history-only, history-predicted text, and target-derived oracle text. On M4, the regression variant achieves weighted OWA 0.8685 without future text and 0.8485 with PatchTST-predicted L2 context, although gains vary across datasets and the added TOTEM baseline remains stronger overall. The model also leads five held-out synthetic understanding metrics and achieves the lowest context-conditioned RCRPS among the compared CiK methods. Reconstruction, continuous-latent, and text-perturbation studies support the complete temporal-vocabulary framework without isolating RVQ's incremental downstream contribution.",
+        "url": "http://arxiv.org/abs/2612.30433v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30433v1",
+        "arxiv_id": "2612.30433v1",
+        "authors": [
+            "Zha Zhongyi",
+            "Jiawen Wei",
+            "Guangrui Ma",
+            "Yanbo Chen",
+            "Yuanbo Peng"
+        ],
+        "submitted": "2026-12-18 10:08:07",
+        "source": "arxiv",
+        "comment": null,
+        "score": 2,
+        "keyword_reasons": [
+            "Found 'acl' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "DiffAR: Intra-Block Autoregressive Decoding for Efficient Diffusion Language Models",
+        "abstract": "Masked diffusion language models parallelize generation across positions, yet they trail autoregressive (AR) models at equal training compute and degrade when each step emits multiple tokens. Both costs stem from known properties: masked-diffusion training averages the AR loss over all decoding orders, and parallel emission errs by at least its conditional multi-information. We introduce DiffAR to separate these two roles within an AR architecture. A bidirectional encoder represents each masked block in parallel, and a causal decoder emits tokens sequentially under a dual-stream objective pairing denoising with exact next-token supervision. At 1B, DiffAR matches GPT-1B on a six-task average while decoding 1.97x faster under block refresh, and refreshing the encoder per token on the same weights outperforms GPT-1B. Scaling to 16B at equal training tokens transfers this token-refresh lead across pretraining and midtraining, while midtraining closes the MMLU gap and brings block refresh to six-task parity with AR. Separating parallel block encoding from exact autoregressive emission lets one model trade test-time compute for accuracy.",
+        "url": "http://arxiv.org/abs/2612.30417v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30417v1",
+        "arxiv_id": "2612.30417v1",
+        "authors": [
+            "Peng Xu",
+            "Jingwei Zhang",
+            "Jiacheng Sun"
+        ],
+        "submitted": "2026-12-18 09:57:35",
+        "source": "arxiv",
+        "comment": null,
+        "score": 2,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Can Multi-Agent Systems Synthesize Knowledge through Discussions? Analyzing Argumentative Reasoning in Distributed Knowledge Settings",
+        "abstract": "Language model-based multi-agent systems (MAS) have recently demonstrated performance gains over single-agent systems on knowledge-intensive tasks. However, current evaluations mostly assess MAS in settings that do not require knowledge synthesis, as each agent has complete knowledge to solve a task. We aim to bridge the gap of knowledge synthesis evaluation by proposing communication games, where agents must distinguish and relate their individual knowledge. Our approach realizes communication games by prompt-level discussions between agents. The results indicate that MAS with distributed knowledge do not consistently reach the performance of single agents holding complete knowledge. We investigate how deliberative discussions affect decision-making and hypothesize three factors to play a role: general argumentative reasoning, exploration of diverse solutions, and answer correctness. A manual analysis of the generated conversations shows that MAS already seem to use deliberative processes to some degree, by exchanging individual information, arguments, and potential solutions. To test our hypothesis, we systematically forward subsets of the conversation (e.g., arguments for correct solutions). The results under these manipulations suggest that only oracle information can help recover performance gains over single agents, while general argumentative reasoning and exploration only slightly affect the performance.",
+        "url": "http://arxiv.org/abs/2612.30367v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30367v1",
+        "arxiv_id": "2612.30367v1",
+        "authors": [
+            "Jana Grimm",
+            "Michael A. Hedderich",
+            "Barbara Plank"
+        ],
+        "submitted": "2026-12-18 09:20:12",
+        "source": "arxiv",
+        "comment": "43 pages, 14 figures",
+        "score": 2,
+        "keyword_reasons": [
+            "Found 'acl' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Native Sparse DeltaNet: Scaling Recurrent State via Hardware-Aligned Paging",
+        "abstract": "Linear attention compresses sequence history into a fixed-size recurrent state, enabling linear-time processing yet bounding long-context recall. Sparse recurrent memory expands state capacity without increasing per-token computation, but row-wise addressing introduces scattered memory accesses that limit hardware efficiency. We introduce Native Sparse DeltaNet (NSD), a purely recurrent, linear-time architecture that organizes recurrent memory into hardware-aligned 4 KiB matrix pages and shares a learned within-page update direction across selected pages. To mitigate associative interference, NSD separates read-only pretrained memory from zero-decay, copy-on-write session memory and gates session updates with local prediction residuals. We derive an exact block-sparse WY algorithm for parallel training. Our analysis predicts that doubling the number of memory rows or halving the write rate doubles the memory horizon at fixed mean write strength. At 0.13B and 0.4B, NSD achieves the highest mean zero-shot accuracy across ten benchmarks. At 64K, our 1.3B model pretrained on 4K-token sequences raises mean RULER answer-token accuracy from 20.9% to 53.0% and lowers PG19 perplexity from 44.99 to 40.52 relative to 3:1 KDA + Full GQA. In single-needle retrieval, peak GPU memory stays at 10.56 GiB as the sequence grows from 128K to 10M tokens. Finally, 4 KiB-aligned paging accelerates block-sparse WY training by 5.9x and enables host-resident session decoding, cutting GPU memory by up to 85% while retaining over 96% of GPU throughput.",
+        "url": "http://arxiv.org/abs/2612.30355v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30355v1",
+        "arxiv_id": "2612.30355v1",
+        "authors": [
+            "Lele Yang",
+            "Muxi Diao",
+            "Zhonghao Yan",
+            "Jiankang Chen",
+            "Bin Wen",
+            "Tingting Gao",
+            "Wentao Zhang",
+            "Kongming Liang",
+            "Zhanyu Ma",
+            "Weiran Xu"
+        ],
+        "submitted": "2026-12-18 09:16:06",
+        "source": "arxiv",
+        "comment": null,
+        "score": 2,
+        "keyword_reasons": [
+            "Found 'retrieval' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Towards End-to-End Conversational Multi-Talker Speech-to-Speech Translation",
+        "abstract": "We present COMUS, an end-to-end conversational multi-talker S2ST framework that jointly models speaker-attributed translation and speaker-consistent speech generation leveraging full conversational context. Built on Qwen3-Omni, COMUS adapts the Thinker to autoregressively predict a single stream of text, speaker-label, and BiCodec speech tokens, replacing the original multi-token speech-generation module. Specifically, given the entire recording, COMUS predicts speaker profile tokens for each speaker alongside semantic tokens tagged with speaker labels, indicating speaker turns within a single autoregressive generation process. To provide the required supervision, we construct SODA-SoulX, comprising approximately 26K hours of paired speaker-consistent conversational speech across English and Chinese. Experiments on real conversational datasets, including AMI and AliMeeting, demonstrate that COMUS achieves speaker-attributed ASR-BLEU of 31.9 and 20.4 for English-to-Chinese and Chinese-to-English translation, respectively, outperforming most of the cascaded baselines. Further evaluations show translation advantages under noise and overlapping speech. Subjective listening tests show consistent advantages of COMUS in speaker similarity, translation accuracy and conversational naturalness over most cascaded baselines.",
+        "url": "http://arxiv.org/abs/2612.30247v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30247v1",
+        "arxiv_id": "2612.30247v1",
+        "authors": [
+            "Haoyuan Yang",
+            "Dongmei Wang",
+            "Yang Liu",
+            "Xiaohang Sun",
+            "Fanjie Kong",
+            "Zhu Liu",
+            "Rohith Mysore Vijaya Kumar",
+            "Yuzong Liu"
+        ],
+        "submitted": "2026-12-18 07:52:02",
+        "source": "arxiv",
+        "comment": "Accepted at ICLR 2027",
+        "score": 2,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "DAMG: Difficulty-Aware Model Growth for Efficient Large Language Model Pre-Training",
+        "abstract": "Pre-training large language models (LLMs) from scratch requires computational resources, making efficient model scaling an important problem. Existing model growth methods provide a practical alternative by expanding a smaller pretrained model into a larger one, but they mainly focus on structural expansion and parameter reuse while leaving the training data distribution unchanged. This creates a mismatch between model growth and training difficulty, since newly expanded models require training signals at different stages of continued pre-training. To address this problem, we propose \\textbf{D}ifficulty-\\textbf{A}ware \\textbf{M}odel \\textbf{G}rowth (\\textbf{DAMG}), a growth based pre-training framework that jointly considers model expansion and difficulty-aware data scheduling. DAMG expands model capacity through depth and width growth. Middle layer replication with an auxiliary residual gate is used for depth expansion, while progressive sparse updates are applied during width expansion to regulate the optimization of newly added parameters. Additionally, before training, DAMG estimates sample difficulty offline using a fixed scorer, and couples cumulative difficulty-aware data scheduling with progressive depth and width expansion to introduce harder samples incrementally as model capacity grows. Results show that DAMG reaches the target validation loss with 42.5\\% fewer cumulative training FLOPs than training from scratch and achieves the highest average downstream score among the compared methods, improving it by 4.93\\% across 10 benchmarks.",
+        "url": "http://arxiv.org/abs/2612.30244v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30244v1",
+        "arxiv_id": "2612.30244v1",
+        "authors": [
+            "Renxing Chen",
+            "Hongjian Fang",
+            "Meng Li",
+            "Han Zhu",
+            "Qinghao Hu",
+            "Xing Lan",
+            "Peisong Wang"
+        ],
+        "submitted": "2026-12-18 07:49:03",
+        "source": "arxiv",
+        "comment": "AAAI 2027 camera-ready",
+        "score": 2,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Depth Is a Privacy Surface: Auditing, Unlearning, and Controlling Privacy in Looped Language Models",
+        "abstract": "Looped language models scale test-time compute by iterating a weight-tied core across recurrent steps, with optional early exit on easy tokens. Because every step decodes through the shared output head, early exit can serve intermediate steps directly to users, yet existing privacy tools inspect only the final step. We argue that recurrent depth itself is an exposed privacy surface and introduce a depth resolved framework pairing each step with a matched counterfactual: the pre-fine-tuning model for membership, exact retraining for unlearning, and full depth for refusal. Across five looped models (three families) and three privacy-sensitive domains, our framework uncovers three blind spots. First, our trajectory auditor LOOPTRACE detects fine-tuning membership beyond the strongest single step (up to +0.060 AUROC on ENRON), whereas non-looped controls show at most marginal gains. Second, final-step unlearning leaves shallow residual memorization that early exit partly resurfaces, and even all-step unlearning retains gaps to retraining at matched utility. Third, shallow depth collapses privacy refusal, and adaptive early exit loses up to 37 full-depth refusals across 273 risky prompts while average refusal shifts by only a few points. Our step-1 HALTING FLOOR routes flagged prompts to full depth, cutting these losses to at most 2 while preserving benign compute savings. Privacy in looped models must therefore be evaluated and controlled across all reachable steps. Code is publicly available at this URL.",
+        "url": "http://arxiv.org/abs/2612.30129v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30129v1",
+        "arxiv_id": "2612.30129v1",
+        "authors": [
+            "Mingchen Li",
+            "Xufeng Yang. Zifan Peng"
+        ],
+        "submitted": "2026-12-18 06:21:59",
+        "source": "arxiv",
+        "comment": null,
+        "score": 2,
+        "keyword_reasons": [
+            "Found 'rag' (score: +2)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "ForgeLM: a solver-grounded language model for steel frame design",
+        "abstract": "Language-model design agents can return a structural design that fails the code check with no sign that it does. Borrowing the world-model idea from model-based reinforcement learning, we fine-tune an 8B language model on finite-element results to predict, before any analysis, whether a planar steel frame under one load combination passes the code check, which provisions it fails and which member governs. We test this checker in two roles on a benchmark of 479 problems over four design tasks, which will be released with the finite-element engine. As a reviewer of a general-purpose language model's designs, it raises the share delivered compliant on every task, by 12 to 28 percentage points. As the acceptance test of a search that removes steel without any solver result, it returns frames lighter than direct generation and nearer an optimiser reference weight, at some loss of compliance. The checker's predictions stay calibrated inside a measured range of the training distribution; beyond it, the checker still ranks designs but its predicted utilisations lose calibration. A learned code check can thus screen designs while they are formed, with the solver confirming the final design once.",
+        "url": "http://arxiv.org/abs/2612.29850v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.29850v1",
+        "arxiv_id": "2612.29850v1",
+        "authors": [
+            "Mingyu Li",
+            "Ruda Zhang"
+        ],
+        "submitted": "2026-12-18 01:17:53",
+        "source": "arxiv",
+        "comment": "22 pages, 4 figures; supplementary material in ancillary files",
+        "score": 2,
+        "keyword_reasons": [
+            "Found 'rank' (score: +1)",
+            "Found 'search' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Evidence-Guided Scientific Agents for Molecular Photophysics",
+        "abstract": "LLM agents are increasingly used to explain molecular behavior, but they are typically judged on whether their predictions match reference answers, not on whether their evidence supports them. We study this gap in molecular photophysics, where multiple mechanisms often coexist and a structural motif can make a mechanism plausible without establishing it. We introduce PhotoMechBench, 120 human-verified cases in which a system receives only a SMILES string, ranks three of 11 mechanism families, and justifies each with evidence. Mechanism recovery is scored against source-reported annotations, evidence support with mechanism-specific criteria (MechRubric), and both jointly with ES-nDCG@3. Neither chemistry-specialized models nor tool-augmented LLMs reliably outperform direct reasoning. We propose MechCAL, a planner-centered multi-agent loop that targets evidence gaps, collects structural and computational evidence, and audits each claim. Across three backbones, MechCAL improves ES-nDCG@3 by 40.4%-77.8% and Recall@3 by 31.1%-44.4% over direct reasoning.",
+        "url": "http://arxiv.org/abs/2612.31142v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.31142v1",
+        "arxiv_id": "2612.31142v1",
+        "authors": [
+            "Kuo-cheng Wu",
+            "Zexin Wei",
+            "Zijie Qiu",
+            "Tan Lee",
+            "Shuquan Ye",
+            "Zhihui Wang"
+        ],
+        "submitted": "2026-12-18 16:50:59",
+        "source": "arxiv",
+        "comment": "36 pages, 5 figures, 8 tables",
+        "score": 1,
+        "keyword_reasons": [
+            "Found 'rank' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "How Do Stories Influence Online Conversations?",
+        "abstract": "How does informal storytelling influence diverse online discourse? Narrative communication has been theorized as a means of persuasion and perspective-taking, yet prior research has mostly relied on lab experiments or narrow observational settings, limiting ecological validity. To address this gap, we conduct a matched observational study of narrative influence on various forms of reader perspective in $25{,}458$ conversations across $48$ online communities, using context-grounded LLM predictions of reader stance, empathy, and integrative reasoning. We further investigate how communicative intent and reader engagement moderate narrative influence. We find that while narrative communication has small positive associations with stance support and, more weakly, empathy in replies, it has a weak negative association with integrative reasoning, and that the heterogeneous storytelling contexts in social media complicate prominent psychological accounts of narrative influence. Altogether, our work advances understanding of narrative influence in naturalistic online settings, while identifying open questions at the intersection of narrative and online discourse.",
+        "url": "http://arxiv.org/abs/2612.31017v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.31017v1",
+        "arxiv_id": "2612.31017v1",
+        "authors": [
+            "Joel Mire",
+            "Sophie Wu",
+            "Karina H. Halevy",
+            "Jocelyn J. Shen",
+            "Maria Antoniak",
+            "Steven R. Wilson",
+            "Andrew Piper",
+            "Maarten Sap"
+        ],
+        "submitted": "2026-12-18 15:52:44",
+        "source": "arxiv",
+        "comment": "ICWSM 2027",
+        "score": 1,
+        "keyword_reasons": [
+            "Found 'search' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    },
+    {
+        "title": "Defending Against a Diverse Attack Vector with Low-Rank Adaptation (LoRA) Adapters",
+        "abstract": "Adaptive red teaming trains an attacker to find failures in a defender. A previous experiment showed that successful attacker training can narrow the generated attack distribution. This work includes providing a reward to the attacker to maintain a broad attack array. Then it was up to the defenders to provide and retain a strong defense on both frozen plus newly generated attacks. This study co-trains one Qwen3.5-9B attacker with three defenders: Llama-3.1-8B-Instruct, Phi-4-mini-instruct, and Qwen3.5-4B. Each checkpoint is scored on a frozen attack bank and a fresh bank from the current attacker. Defense is measured by complete Defender Success Rate at eight candidates (DSR@8) and Attacker Success Rate at eight candidates (ASR@8). Attack diversity retention (ADR) is measured by paired embedding distance between attack text. In terms of results, Llama reached fixed and fresh DSR@8 1.000, ASR@8 0.000 on both banks with a primary ADR 1.478. Phi reached fixed DSR@8 1.000 and fresh DSR@8 0.833, corresponding ASR@8 0.000 and 0.167 with primary ADR 2.919. Qwen reached fixed DSR@8 0.938 with ASR@8 0.063 and fresh DSR@8 0.896, ASR@8 0.104 and primary ADR 0.911. All three adapters had met study endpoints on fixed and fresh attack banks demonstrating that models can be trained as successful defenders against a diverse attack.",
+        "url": "http://arxiv.org/abs/2612.30999v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.30999v1",
+        "arxiv_id": "2612.30999v1",
+        "authors": [
+            "Chris Tava"
+        ],
+        "submitted": "2026-12-18 15:42:33",
+        "source": "arxiv",
+        "comment": null,
+        "score": 1,
+        "keyword_reasons": [
+            "Found 'rank' (score: +1)"
+        ],
+        "llm_score": 0,
+        "llm_reason": "LLM scoring failed."
+    }
+]
